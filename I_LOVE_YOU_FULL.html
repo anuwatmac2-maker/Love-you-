@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I LOVE YOU 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #ffdde7, #ff9acb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+/* หัวใจ */
+.heart {
+    font-size: 140px;
+    cursor: pointer;
+    animation: beat 1s infinite;
+    user-select: none;
+}
+
+@keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+}
+
+/* ข้อความเต็มจอ */
+.full-love {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12vw;
+    color: #ff1493;
+    text-shadow: 0 0 30px white;
+    animation: blink 0.8s infinite, shake 0.3s infinite;
+}
+
+/* กระพริบ */
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* สั่น */
+@keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5px, 5px); }
+    50% { transform: translate(5px, -5px); }
+    75% { transform: translate(-5px, -5px); }
+    100% { transform: translate(0, 0); }
+}
+
+/* ระยิบระยับ */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 15px pink;
+    animation: sparkle 1.5s forwards;
+}
+
+@keyframes sparkle {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" onclick="showLove()">❤️</div>
+
+<audio id="loveSong">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2f8f5e4c6d.mp3">
+</audio>
+
+<script>
+function showLove() {
+    document.querySelector('.heart').remove();
+
+    const song = document.getElementById("loveSong");
+    song.play();
+
+    const text = document.createElement("div");
+    text.className = "full-love";
+    text.innerText = "I LOVE YOU 💖";
+    document.body.appendChild(text);
+
+    for (let i = 0; i < 40; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1500);
+    }
+}
+</script>
+
+</body>
+</html>
